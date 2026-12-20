@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>Task Manager</h1>
+      <p class="subtitle">Add tasks, tick them off, and keep your list tidy.</p>
+    </header>
+
+    <form id="task-form" class="task-form" autocomplete="off">
+      <label for="task-input" class="visually-hidden">New task</label>
+      <input id="task-input" type="text" placeholder="What needs to be done?" maxlength="120" required>
+      <button type="submit" class="btn">Add task</button>
+    </form>
+
+    <div class="filters" role="group" aria-label="Filter tasks">
+      <button type="button" class="filter active" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="filter" data-filter="active" aria-pressed="false">Active</button>
+      <button type="button" class="filter" data-filter="completed" aria-pressed="false">Completed</button>
+    </div>
+
+    <ul id="task-list" class="task-list"></ul>
+    <p id="empty-state" class="empty" hidden></p>
+
+    <div class="toolbar">
+      <span id="count" aria-live="polite"></span>
+      <button type="button" id="clear-completed" class="link-btn" hidden>Clear completed</button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
